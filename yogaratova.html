@@ -13,7 +13,7 @@
         <meta property="og:url" content="https://ikarexe.github.io/yogaratova.html">
         <link rel="icon" href="data:,">
         <link href="style.css" rel="stylesheet" type="text/css" title="Stylesheet">
-        <script src="include.js"></script>
+        <script src="quest.js"></script>
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -32,7 +32,28 @@
     </head>
     <body>
 
-    <div id="header"></div>
+    <header>
+        <div class="top micro">
+            <span>Pavel Manzhos — game designer</span>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#projects">Works</a>
+                <a href="app-privacy-policy.html">Privacy</a>
+                <a href="ru/yogaratova.html">RU</a>
+            </nav>
+        </div>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Pavel Manzhos</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#projects">works</a>
+            <span aria-hidden="true">/</span>
+            <span class="crumb-current">Yogaratova — Yoga Calendar</span>
+        </nav>
+
+        <h1>Yogaratova — Yoga Calendar</h1>
+    </header>
+
 
     <div class="project-page-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16c-2-1.6-3.2-3.8-3.2-6 0-2.5 1.2-4.6 3.2-6 2 1.4 3.2 3.5 3.2 6 0 2.2-1.2 4.4-3.2 6z"/><path d="M12 16c-2.6.9-5.6.4-7.8-1.5 1-2 2.9-3.4 5-3.9"/><path d="M12 16c2.6.9 5.6.4 7.8-1.5-1-2-2.9-3.4-5-3.9"/><path d="M5 19.5c4.4 1.6 9.6 1.6 14 0"/></svg></div>
 
@@ -56,7 +77,26 @@
     </div>
 
 
-    <div id="footer"></div>
+    <!-- Reward block. The note is what a visitor sees until quest.js sets
+         data-quest-done on <html>; the body below it stays hidden until all
+         eight project pages have been opened.
+         Draft copy — replace with your own production notes. -->
+    <section class="bonus">
+        <h2>Bonus
+            <b class="bonus-locked">Locked</b>
+            <b class="bonus-open">Unlocked</b>
+        </h2>
+        <p class="bonus-note">Bonus content — the reward for finishing the game on the home page.</p>
+        <div class="bonus-body">
+            <p>Built around the streak rather than the single session: plan a sadhana, tick practice off, and the day, week and month views keep you honest about what actually happened.</p>
+        </div>
+    </section>
+
+    <footer>
+        <span>Pavel Manzhos © 2026</span>
+        <a href="mailto:polygongameapp@gmail.com">polygongameapp@gmail.com</a>
+    </footer>
+
 
     </body>
 </html>

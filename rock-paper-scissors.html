@@ -13,7 +13,7 @@
         <meta property="og:url" content="https://ikarexe.github.io/rock-paper-scissors.html">
         <link rel="icon" href="data:,">
         <link href="style.css" rel="stylesheet" type="text/css" title="Stylesheet">
-        <script src="include.js"></script>
+        <script src="quest.js"></script>
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -32,7 +32,28 @@
     </head>
     <body>
 
-    <div id="header"></div>
+    <header>
+        <div class="top micro">
+            <span>Pavel Manzhos — game designer</span>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#projects">Works</a>
+                <a href="app-privacy-policy.html">Privacy</a>
+                <a href="ru/rock-paper-scissors.html">RU</a>
+            </nav>
+        </div>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Pavel Manzhos</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#projects">works</a>
+            <span aria-hidden="true">/</span>
+            <span class="crumb-current">Rock Paper Scissors Simulator</span>
+        </nav>
+
+        <h1>Rock Paper Scissors Simulator</h1>
+    </header>
+
 
     <div class="project-page-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
 
@@ -49,7 +70,26 @@
     </div>
 
 
-    <div id="footer"></div>
+    <!-- Reward block. The note is what a visitor sees until quest.js sets
+         data-quest-done on <html>; the body below it stays hidden until all
+         eight project pages have been opened.
+         Draft copy — replace with your own production notes. -->
+    <section class="bonus">
+        <h2>Bonus
+            <b class="bonus-locked">Locked</b>
+            <b class="bonus-open">Unlocked</b>
+        </h2>
+        <p class="bonus-note">Bonus content — the reward for finishing the game on the home page.</p>
+        <div class="bonus-body">
+            <p>There is nothing to press once it starts. You decide how many rocks, papers and scissors enter the arena, and then watch the population swing until the board settles.</p>
+        </div>
+    </section>
+
+    <footer>
+        <span>Pavel Manzhos © 2026</span>
+        <a href="mailto:polygongameapp@gmail.com">polygongameapp@gmail.com</a>
+    </footer>
+
 
     </body>
 </html>

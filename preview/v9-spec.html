@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IKAR — SPEC SHEET</title>
+<link rel="icon" href="data:,">
+<script src="../quest.js"></script>
+<style>
+/* ── VARIANT 9 · SPEC ──────────────────────────────────────────────────
+   The Grid variant with its construction left visible: a spec sheet, with
+   the column ruler, the block references and the dimension notes on the
+   page instead of in the designer's file. The page is built on eight
+   columns — one per project — so the ruler at the top is also the HUD. */
+
+:root {
+    --bg: #ffffff;
+    --ink: #101010;
+    --dim: #737373;
+    --line: #dedede;
+    --note: #8a8a8a;
+    --fill: #101010;
+    --grotesk: "Helvetica Neue", Helvetica, Inter, "Segoe UI", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, "Roboto Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0b0b; --ink: #f0f0f0; --dim: #8a8a8a; --line: #232323; --note: #6f6f6f; --fill: #f0f0f0; }
+}
+
+/* Reward state: the sheet comes back from proof, marked up in red. */
+html[data-quest-done] { --note: #e0261c; --fill: #e0261c; --line: #f0c9c6; }
+@media (prefers-color-scheme: dark) { html[data-quest-done] { --note: #ff4d40; --fill: #ff4d40; --line: #3d1a17; } }
+
+* { box-sizing: border-box; }
+
+html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--grotesk);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+    transition: background .4s ease, color .4s ease;
+}
+
+body { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem 6rem; }
+a { color: inherit; }
+
+.note {
+    font-family: var(--mono);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--note);
+}
+
+/* ── the ruler, which is also the score ─────────────────────────────── */
+
+.ruler {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    border-bottom: 1px solid var(--ink);
+    padding-top: .75rem;
+}
+
+.tick {
+    border-left: 1px solid var(--line);
+    padding: .2rem .35rem .35rem;
+    font-family: var(--mono);
+    font-size: .58rem;
+    letter-spacing: .08em;
+    color: var(--note);
+    display: flex;
+    justify-content: space-between;
+    gap: .2rem;
+    transition: color .3s ease, border-color .3s ease;
+}
+
+.tick:last-child { border-right: 1px solid var(--line); }
+.tick::after { content: "·"; }
+.tick[data-found] { color: var(--fill); border-left-color: var(--fill); }
+.tick[data-found]::after { content: "✓"; }
+.tick[data-found-new] { animation: mark .6s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes mark { from { background: color-mix(in oklab, var(--fill) 25%, transparent); } }
+
+.legend { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.legend nav { display: flex; gap: 1.1rem; }
+.legend a { text-decoration: none; }
+.legend a:hover { color: var(--fill); }
+.reset { background: none; border: 0; padding: 0; font: inherit; color: var(--note); cursor: pointer; text-decoration: underline; }
+
+/* ── sheet blocks ───────────────────────────────────────────────────── */
+
+.block {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--line);
+    padding: clamp(1.2rem, 3vw, 2.2rem) 0;
+}
+
+.block > .ref { align-self: start; position: sticky; top: 4.2rem; }
+.block > .ref span { display: block; margin-top: .25rem; }
+
+@media (max-width: 700px) {
+    .block { grid-template-columns: 1fr; }
+    .block > .ref { position: static; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .block > .ref span { margin-top: 0; }
+}
+
+h1 {
+    font-size: clamp(2.4rem, 9vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: .88;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.lead { font-size: clamp(1rem, 1.6vw, 1.2rem); margin: 1rem 0 0; max-width: 52ch; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .6rem 1.5rem; margin-top: 1.4rem; }
+.specs div { border-top: 1px solid var(--line); padding-top: .3rem; }
+.specs b { display: block; font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; }
+.specs a { text-decoration: none; }
+.specs a:hover { color: var(--fill); }
+
+h2 { font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 1rem; }
+
+/* ── project rows ───────────────────────────────────────────────────── */
+
+.item {
+    display: grid;
+    grid-template-columns: 1fr 8.5rem;
+    gap: .3rem 1.5rem;
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding: .9rem 0;
+}
+
+.item:first-of-type { border-top: 0; }
+
+.item .name {
+    grid-column: 1;
+    font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.item .name:hover { color: var(--fill); }
+.item .txt { grid-column: 1; margin: .2rem 0 0; font-size: .82rem; color: var(--dim); max-width: 56ch; }
+.item .go { grid-column: 1; display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .4rem; }
+.item .go a { font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--note); }
+.item .go a:hover { color: var(--fill); text-decoration: underline; }
+
+.item .state { grid-column: 2; grid-row: 1 / span 3; text-align: right; align-self: start; }
+.item .state::before { content: "state: pending"; }
+.item[data-found] .state { color: var(--fill); }
+.item[data-found] .state::before { content: "state: opened ✓"; }
+.item[data-found-new] { animation: mark 1.2s ease-out; }
+
+@media (max-width: 620px) {
+    .item { grid-template-columns: 1fr; }
+    .item .name, .item .state { grid-column: 1; }
+    .item .state { grid-row: auto; text-align: left; margin-top: .3rem; }
+}
+
+/* ── dimension line + revision stamp ────────────────────────────────── */
+
+.dim-line { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+.dim-line .bar { flex: 1; height: 1px; background: var(--line); position: relative; }
+.dim-line .bar::before, .dim-line .bar::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--note); }
+.dim-line .bar::before { left: 0; }
+.dim-line .bar::after { right: 0; }
+.dim-line .bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    height: 3px;
+    top: -1px;
+    width: calc(var(--p, 0) * 100%);
+    background: var(--fill);
+    transition: width .5s cubic-bezier(.3, 1, .4, 1);
+}
+
+.rev {
+    display: none;
+    border: 1px solid var(--fill);
+    color: var(--fill);
+    padding: .7rem 1rem;
+    margin-bottom: 1.2rem;
+    font-family: var(--mono);
+    font-size: .66rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+html[data-quest-done] .rev { display: block; }
+html[data-quest-fresh] .rev { animation: pop .5s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes pop { from { opacity: 0; transform: translateY(.4rem); } }
+
+/* ── accounts, contact ──────────────────────────────────────────────── */
+
+.accounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 1.5rem; }
+.acc { border-top: 1px solid var(--line); padding: .7rem 0; text-decoration: none; display: block; }
+.acc b { display: block; font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; text-transform: uppercase; }
+.acc:hover b { color: var(--fill); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+
+form { display: grid; gap: .9rem; }
+label { display: grid; gap: .25rem; font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--note); }
+
+input, textarea {
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: .5rem .6rem;
+}
+
+input:focus, textarea:focus { outline: none; border-color: var(--fill); }
+textarea { resize: vertical; }
+.honey { position: absolute; left: -9999px; }
+.actions { display: flex; align-items: center; gap: 1rem; }
+
+button[type="submit"] {
+    font-family: var(--mono);
+    font-size: .66rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--fill);
+    border: 0;
+    padding: .75rem 1.8rem;
+    cursor: pointer;
+}
+
+button[type="submit"]:disabled { opacity: .5; cursor: default; }
+#contact-status { font-size: .8rem; color: var(--dim); }
+#contact-status.status-error { color: #e0261c; }
+
+.info { margin: 0; font-size: 1.05rem; }
+.info span { display: block; color: var(--dim); font-size: .82rem; margin-top: .4rem; }
+
+footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: .6rem; border-top: 1px solid var(--ink); margin-top: 2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="ruler" aria-hidden="true">
+    <span class="tick" data-quest-slug="2d-battle-simulator">01</span>
+    <span class="tick" data-quest-slug="rock-paper-scissors">02</span>
+    <span class="tick" data-quest-slug="yogaratova">03</span>
+    <span class="tick" data-quest-slug="star-crawl-creator">04</span>
+    <span class="tick" data-quest-slug="clippy-clicker">05</span>
+    <span class="tick" data-quest-slug="apr-apy-calculator">06</span>
+    <span class="tick" data-quest-slug="tickby">07</span>
+    <span class="tick" data-quest-slug="2dbattle-online">08</span>
+</div>
+
+<div class="legend note">
+    <span>Sheet 1/1 · 8 col · opened <span data-quest-count>0</span>/<span data-quest-total>8</span></span>
+    <nav>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <button class="reset" type="button" data-quest-reset>Reset</button>
+        <a href="index.html">← Variants</a>
+    </nav>
+</div>
+
+<div class="block">
+    <div class="ref note">
+        A.0
+        <span>Title</span>
+        <span>↔ 8 col</span>
+    </div>
+    <div>
+        <h1>ikar</h1>
+        <p class="lead">
+            Pavel Manzhos. By day a Unity technical designer, bending engines, shaders
+            and particle systems to my will. By night a one-man studio forging mobile
+            games and apps.
+        </p>
+        <div class="specs note">
+            <div>Products<b>8</b></div>
+            <div>Installs<b>100 000+</b></div>
+            <div>Engine<b>Unity</b></div>
+            <div>Base<b>St. Petersburg</b></div>
+            <div>Devlog<b><a href="https://t.me/pavelmanzhos" target="_blank" rel="noopener">Telegram ↗</a></b></div>
+        </div>
+    </div>
+</div>
+
+<div class="block" id="work">
+    <div class="ref note">
+        B.1
+        <span>Work</span>
+        <span>8 items</span>
+        <span>↔ 6 col</span>
+    </div>
+    <div>
+        <h2>Selected work — 2022 to 2026</h2>
+
+        <div class="dim-line note">
+            <span data-quest-count>0</span>
+            <span class="bar" data-quest-bar><span></span></span>
+            <span data-quest-total>8</span>
+        </div>
+
+        <div class="rev">Rev. B — sheet returned from proof, marked in red</div>
+
+        <div class="item" data-quest-slug="2d-battle-simulator">
+            <a class="name" href="../2d-battle-simulator.html">2D Battle Simulator: Tabs</a>
+            <span class="state note"></span>
+            <p class="txt">Sandbox 2D battle sim: 100-level campaign, Zombie Mode and free-form Sandbox. 100K+ downloads.</p>
+            <span class="go">
+                <a href="https://apps.apple.com/us/app/2d-battle-simulator/id1606920969" target="_blank" rel="noopener">App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.polygon.BattleSimulator" target="_blank" rel="noopener">Google Play</a>
+            </span>
+        </div>
+
+        <div class="item" data-quest-slug="rock-paper-scissors">
+            <a class="name" href="../rock-paper-scissors.html">Rock Paper Scissors Simulator</a>
+            <span class="state note"></span>
+            <p class="txt">Set the parameters, hit start, and watch a rock-paper-scissors battle simulate itself.</p>
+            <span class="go">
+                <a href="https://apps.apple.com/us/app/rock-paper-scissors-emulator/id6504520800" target="_blank" rel="noopener">App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=rps.simulator" target="_blank" rel="noopener">Google Play</a>
+            </span>
+        </div>
+
+        <div class="item" data-quest-slug="yogaratova">
+            <a class="name" href="../yogaratova.html">Yogaratova — Yoga Calendar</a>
+            <span class="state note"></span>
+            <p class="txt">Schedule practice, build a sadhana routine, and track the streak by day, week and month.</p>
+            <span class="go">
+                <a href="https://apps.apple.com/us/app/yogaratova-yoga-calendar/id6787092066" target="_blank" rel="noopener">App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.yoga.planner" target="_blank" rel="noopener">Google Play</a>
+            </span>
+        </div>
+
+        <div class="item" data-quest-slug="star-crawl-creator">
+            <a class="name" href="../star-crawl-creator.html">Star Crawl Creator</a>
+            <span class="state note"></span>
+            <p class="txt">Type your text, hit play, get a Star Wars-style scrolling opening crawl.</p>
+            <span class="go">
+                <a href="https://play.google.com/store/apps/details?id=star.crawl.creator" target="_blank" rel="noopener">Google Play</a>
+            </span>
+        </div>
+
+        <div class="item" data-quest-slug="clippy-clicker">
+            <a class="name" href="../clippy-clicker.html">Clippy Clicker</a>
+            <span class="state note"></span>
+            <p class="txt">Click the classic Windows XP paperclip, collect bonuses and unlock levels. Free, in-browser.</p>
+            <span class="go">
+                <a href="https://yandex.ru/games/app/361387" target="_blank" rel="noopener">Yandex Games</a>
+            </span>
+        </div>
+
+        <div class="item" data-quest-slug="apr-apy-calculator">
+            <a class="name" href="../apr-apy-calculator.html">APR &amp; APY Calculator</a>
+            <span class="state note"></span>
+            <p class="txt">Convert APR to APY (and back) and compare compounding periods, instantly.</p>
+            <span class="go">
+                <a href="https://play.google.com/store/apps/details?id=apr.apy" target="_blank" rel="noopener">Google Play</a>
+            </span>
+        </div>
+
+        <div class="item" data-quest-slug="tickby">
+            <a class="name" href="../tickby.html">Tickby</a>
+            <span class="state note"></span>
+            <p class="txt">Offline-first personal finance tracker. Fast entry, multi-currency, optional end-to-end encrypted sync, no ads.</p>
+            <span class="go">
+                <a href="https://tickby.app/" target="_blank" rel="noopener">Website</a>
+                <a href="https://play.google.com/store/apps/details?id=com.tickby.app" target="_blank" rel="noopener">Google Play</a>
+            </span>
+        </div>
+
+        <div class="item" data-quest-slug="2dbattle-online">
+            <a class="name" href="../2dbattle-online.html">2D Battle Online</a>
+            <span class="state note"></span>
+            <p class="txt">Multiplayer browser strategy inspired by Direct Strike: buy units and upgrades, armies fight on their own. 1v1, 2v2, 3v3. In development.</p>
+            <span class="go">
+                <a href="https://2dbattle.online/" target="_blank" rel="noopener">Website</a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="block">
+    <div class="ref note">
+        C.1
+        <span>Accounts</span>
+        <span>4 items</span>
+    </div>
+    <div>
+        <h2>Developer accounts</h2>
+        <div class="accounts">
+            <a class="acc" href="https://play.google.com/store/apps/dev?id=8157193618392090410" target="_blank" rel="noopener"><span class="note">Google Play</span><b>ikar</b></a>
+            <a class="acc" href="https://play.google.com/store/apps/dev?id=6873092196966236972" target="_blank" rel="noopener"><span class="note">Google Play</span><b>Boring Games</b></a>
+            <a class="acc" href="https://apps.apple.com/us/developer/pavel-manzhos/id1606920971" target="_blank" rel="noopener"><span class="note">App Store</span><b>Pavel Manzhos</b></a>
+            <a class="acc" href="https://yandex.com/games/developer/65822" target="_blank" rel="noopener"><span class="note">Yandex Games</span><b>Скучные Игры</b></a>
+        </div>
+    </div>
+</div>
+
+<div class="block" id="contact">
+    <div class="ref note">
+        D.1
+        <span>Contact</span>
+        <span>↔ 4 + 4 col</span>
+    </div>
+    <div>
+        <h2>Contact</h2>
+        <div class="cols">
+            <p class="info">
+                polygongameapp@gmail.com<br>
+                +7 (911) 999-99-99
+                <span>191180, Russia, Saint Petersburg, Fontanka 104, apartment 10</span>
+            </p>
+            <form id="contact-form" action="https://formsubmit.co/ae6775d4f2906c58be8596d3fe429d89" method="POST">
+                <input type="hidden" name="_subject" value="New message from ikarexe.github.io">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label>Name<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+                <label>Email<input type="email" name="email" required maxlength="100" autocomplete="email"></label>
+                <label>Message<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+                <label>What is <span id="captcha-question">… + …</span>?<input type="number" id="captcha-answer" required inputmode="numeric" autocomplete="off"></label>
+                <div class="actions">
+                    <button type="submit" id="contact-submit">Send</button>
+                    <span id="contact-status" role="status" aria-live="polite"></span>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer class="note">
+    <span>ikar © 2026 · sheet 1 of 1</span>
+    <a href="../app-privacy-policy.html">App Privacy Policy</a>
+</footer>
+
+<script src="../contact-form.js" defer></script>
+</body>
+</html>

@@ -13,7 +13,7 @@
         <meta property="og:url" content="https://ikarexe.github.io/tickby.html">
         <link rel="icon" href="data:,">
         <link href="style.css" rel="stylesheet" type="text/css" title="Stylesheet">
-        <script src="include.js"></script>
+        <script src="quest.js"></script>
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -33,7 +33,28 @@
     </head>
     <body>
 
-    <div id="header"></div>
+    <header>
+        <div class="top micro">
+            <span>Pavel Manzhos — game designer</span>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#projects">Works</a>
+                <a href="app-privacy-policy.html">Privacy</a>
+                <a href="ru/tickby.html">RU</a>
+            </nav>
+        </div>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Pavel Manzhos</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#projects">works</a>
+            <span aria-hidden="true">/</span>
+            <span class="crumb-current">Tickby</span>
+        </nav>
+
+        <h1>Tickby</h1>
+    </header>
+
 
     <div class="project-page-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
 
@@ -70,7 +91,26 @@
     </p>
 
 
-    <div id="footer"></div>
+    <!-- Reward block. The note is what a visitor sees until quest.js sets
+         data-quest-done on <html>; the body below it stays hidden until all
+         eight project pages have been opened.
+         Draft copy — replace with your own production notes. -->
+    <section class="bonus">
+        <h2>Bonus
+            <b class="bonus-locked">Locked</b>
+            <b class="bonus-open">Unlocked</b>
+        </h2>
+        <p class="bonus-note">Bonus content — the reward for finishing the game on the home page.</p>
+        <div class="bonus-body">
+            <p>Offline first on purpose — the app works with no account at all, and syncing is opt-in with end-to-end encryption, unlocked by a recovery phrase only you hold.</p>
+        </div>
+    </section>
+
+    <footer>
+        <span>Pavel Manzhos © 2026</span>
+        <a href="mailto:polygongameapp@gmail.com">polygongameapp@gmail.com</a>
+    </footer>
+
 
     </body>
 </html>

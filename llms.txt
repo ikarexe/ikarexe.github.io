@@ -1,6 +1,6 @@
-# ikar
+# Pavel Manzhos
 
-> Pavel Manzhos ("ikar") is an indie Unity Technical Designer who builds and ships mobile games and apps for iOS, Android and the web under a one-man studio.
+> Pavel Manzhos ("ikar") is a game designer and indie developer who builds and ships mobile games and apps for iOS, Android and the web under a one-man studio.
 
 This site (https://ikarexe.github.io/) is the developer portfolio and support hub for all projects listed below. Each project page has a short factual description and links to its store listing.
 

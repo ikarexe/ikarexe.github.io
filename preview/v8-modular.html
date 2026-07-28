@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IKAR — MODULAR</title>
+<link rel="icon" href="data:,">
+<script src="../quest.js"></script>
+<style>
+/* ── VARIANT 8 · MODULAR ───────────────────────────────────────────────
+   A six-column modular grid with deliberately uneven spans, so the page
+   reads as a composition rather than a list. Opening a project flips its
+   module to a solid block — the grid fills in as you play, and finishing
+   the game reprints every block in the signal ink. */
+
+:root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --dim: #737373;
+    --line: #d8d8d8;
+    --fill: #0a0a0a;
+    --knock: #ffffff;
+    --grotesk: "Helvetica Neue", Helvetica, Inter, "Segoe UI", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root { --bg: #0a0a0a; --ink: #f2f2f2; --dim: #8b8b8b; --line: #262626; --fill: #f2f2f2; --knock: #0a0a0a; }
+}
+
+/* Reward state: one variable, and every filled module changes ink. */
+html[data-quest-done] { --fill: #1b17c9; --knock: #ffffff; }
+@media (prefers-color-scheme: dark) { html[data-quest-done] { --fill: #4b45ff; --knock: #ffffff; } }
+
+* { box-sizing: border-box; }
+
+html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--grotesk);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+    transition: background .4s ease, color .4s ease;
+}
+
+body { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.5rem 6rem; }
+a { color: inherit; }
+
+.micro { font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+
+.top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--dim); border-bottom: 1px solid var(--ink); padding-bottom: .5rem; }
+.top nav { display: flex; gap: 1.2rem; }
+.top a { text-decoration: none; }
+.top a:hover { color: var(--fill); }
+
+/* ── hero, itself a module ──────────────────────────────────────────── */
+
+.hero {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 1.5rem;
+    border: 1px solid var(--line);
+}
+
+.hero > * { border-right: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.8rem); }
+.hero > :last-child { border-right: 0; }
+
+.hero .name { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+
+.hero h1 {
+    font-size: clamp(2.6rem, 9vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: .85;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.hero p { margin: 0; max-width: 46ch; font-size: clamp(.95rem, 1.4vw, 1.1rem); }
+.hero .facts { grid-column: span 2; display: grid; align-content: space-between; gap: .8rem; color: var(--dim); }
+.hero .facts b { display: block; color: var(--ink); font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.hero .facts a { text-decoration: none; }
+.hero .facts a:hover { color: var(--fill); }
+
+@media (max-width: 760px) {
+    .hero .name, .hero .facts { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); }
+    .hero .facts { border-bottom: 0; }
+}
+
+/* ── section head ───────────────────────────────────────────────────── */
+
+h2 {
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--ink);
+    padding-top: .5rem;
+    margin: 3.5rem 0 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+h2 em { font-style: normal; font-weight: 500; color: var(--dim); }
+
+/* ── the modules ────────────────────────────────────────────────────── */
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.mod {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: clamp(.9rem, 1.8vw, 1.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    min-height: 13rem;
+    transition: background .3s ease, color .3s ease;
+}
+
+/* The uneven spans are the composition. */
+.mod:nth-child(1) { grid-column: span 3; }
+.mod:nth-child(2) { grid-column: span 3; }
+.mod:nth-child(3) { grid-column: span 2; }
+.mod:nth-child(4) { grid-column: span 2; }
+.mod:nth-child(5) { grid-column: span 2; }
+.mod:nth-child(6) { grid-column: span 2; }
+.mod:nth-child(7) { grid-column: span 4; }
+.mod:nth-child(8) { grid-column: span 6; min-height: 10rem; }
+
+@media (max-width: 900px) { .mod { grid-column: span 3 !important; } }
+@media (max-width: 560px) { .mod { grid-column: span 6 !important; min-height: 0; } }
+
+.mod .head { display: flex; justify-content: space-between; gap: 1rem; color: var(--dim); }
+
+.mod .name {
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.mod .txt { margin: 0; font-size: .82rem; color: var(--dim); flex: 1; max-width: 48ch; }
+.mod .go { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.mod .go a { font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--dim); }
+.mod .go a:hover { text-decoration: underline; }
+
+.mod:not([data-found]):hover { background: color-mix(in oklab, var(--fill) 8%, transparent); }
+.mod:not([data-found]) .name:hover { color: var(--fill); }
+
+/* Opened: the module becomes a solid block. */
+.mod[data-found] { background: var(--fill); color: var(--knock); }
+.mod[data-found] .head, .mod[data-found] .txt, .mod[data-found] .go a { color: color-mix(in oklab, var(--knock) 72%, transparent); }
+.mod[data-found] .head .state::after { content: "opened"; }
+.mod .head .state::after { content: "—"; }
+.mod[data-found] .go a:hover { color: var(--knock); }
+.mod[data-found-new] { animation: land .6s cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes land { from { background: transparent; color: var(--ink); } }
+
+/* ── counter ────────────────────────────────────────────────────────── */
+
+.counter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.counter .n { font-size: 2.6rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter .n b { color: var(--fill); }
+
+.track { height: 10px; border: 1px solid var(--line); position: relative; }
+.track::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--p, 0) * 100%);
+    background: var(--fill);
+    transition: width .5s cubic-bezier(.3, 1, .4, 1);
+}
+
+.reset { background: none; border: 0; padding: 0; font: inherit; color: var(--dim); cursor: pointer; text-decoration: underline; }
+.reset:hover { color: var(--fill); }
+
+.filled {
+    display: none;
+    background: var(--fill);
+    color: var(--knock);
+    padding: .9rem 1.1rem;
+    margin-bottom: 1.2rem;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+html[data-quest-done] .filled { display: block; }
+html[data-quest-fresh] .filled { animation: wipe .5s cubic-bezier(.2, 1, .3, 1); }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+
+/* ── accounts, contact ──────────────────────────────────────────────── */
+
+.accounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+
+.acc { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem; text-decoration: none; display: block; transition: background .25s ease, color .25s ease; }
+.acc:hover { background: var(--fill); color: var(--knock); }
+.acc span { display: block; color: var(--dim); margin-bottom: .2rem; }
+.acc:hover span { color: color-mix(in oklab, var(--knock) 72%, transparent); }
+.acc b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.03em; text-transform: uppercase; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 2rem; }
+
+form { display: grid; gap: .9rem; }
+label { display: grid; gap: .25rem; font-size: .64rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+
+input, textarea {
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: .5rem .6rem;
+}
+
+input:focus, textarea:focus { outline: none; border-color: var(--fill); }
+textarea { resize: vertical; }
+.honey { position: absolute; left: -9999px; }
+.actions { display: flex; align-items: center; gap: 1rem; }
+
+button[type="submit"] {
+    font: inherit;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--knock);
+    background: var(--fill);
+    border: 0;
+    padding: .8rem 2rem;
+    cursor: pointer;
+}
+
+button[type="submit"]:disabled { opacity: .5; cursor: default; }
+#contact-status { font-size: .8rem; color: var(--dim); }
+#contact-status.status-error { color: #d33; }
+
+.info { font-size: 1.1rem; margin: 0; }
+.info span { display: block; color: var(--dim); font-size: .82rem; margin-top: .4rem; }
+
+footer { margin-top: 4rem; border-top: 1px solid var(--ink); padding-top: .5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--dim); }
+footer a { text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="top micro">
+    <span>Pavel Manzhos — Unity technical designer</span>
+    <nav>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <a href="index.html">← Variants</a>
+    </nav>
+</div>
+
+<div class="hero">
+    <div class="name">
+        <h1>ikar</h1>
+        <p>By day I bend engines, shaders and particle systems to my will. By night a one-man studio shipping mobile games and apps.</p>
+    </div>
+    <div class="facts micro">
+        <span>Products<b>8</b></span>
+        <span>Installs<b>100 000+</b></span>
+        <span>Base<b>St. Petersburg</b></span>
+        <span><a href="https://t.me/pavelmanzhos" target="_blank" rel="noopener">Telegram devlog ↗</a></span>
+    </div>
+</div>
+
+<h2 id="work">Work <em>Open a project and its module fills in</em></h2>
+
+<div class="counter">
+    <span class="n"><b data-quest-count>0</b>/<span data-quest-total>8</span></span>
+    <span class="track" data-quest-bar></span>
+    <button class="reset micro" type="button" data-quest-reset>Reset</button>
+</div>
+
+<div class="filled">Grid complete — every module reprinted in the signal ink</div>
+
+<div class="modules">
+
+    <div class="mod" data-quest-slug="2d-battle-simulator">
+        <span class="head micro"><span>01</span><span class="state"></span></span>
+        <a class="name" href="../2d-battle-simulator.html">2D Battle Simulator: Tabs</a>
+        <p class="txt">Sandbox 2D battle sim: 100-level campaign, Zombie Mode and free-form Sandbox. 100K+ downloads.</p>
+        <span class="go">
+            <a href="https://apps.apple.com/us/app/2d-battle-simulator/id1606920969" target="_blank" rel="noopener">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.polygon.BattleSimulator" target="_blank" rel="noopener">Google Play</a>
+        </span>
+    </div>
+
+    <div class="mod" data-quest-slug="rock-paper-scissors">
+        <span class="head micro"><span>02</span><span class="state"></span></span>
+        <a class="name" href="../rock-paper-scissors.html">Rock Paper Scissors Simulator</a>
+        <p class="txt">Set the parameters, hit start, and watch a rock-paper-scissors battle simulate itself.</p>
+        <span class="go">
+            <a href="https://apps.apple.com/us/app/rock-paper-scissors-emulator/id6504520800" target="_blank" rel="noopener">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=rps.simulator" target="_blank" rel="noopener">Google Play</a>
+        </span>
+    </div>
+
+    <div class="mod" data-quest-slug="yogaratova">
+        <span class="head micro"><span>03</span><span class="state"></span></span>
+        <a class="name" href="../yogaratova.html">Yogaratova</a>
+        <p class="txt">Yoga calendar: schedule practice, build a sadhana routine, track the streak.</p>
+        <span class="go">
+            <a href="https://apps.apple.com/us/app/yogaratova-yoga-calendar/id6787092066" target="_blank" rel="noopener">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.yoga.planner" target="_blank" rel="noopener">Google Play</a>
+        </span>
+    </div>
+
+    <div class="mod" data-quest-slug="star-crawl-creator">
+        <span class="head micro"><span>04</span><span class="state"></span></span>
+        <a class="name" href="../star-crawl-creator.html">Star Crawl Creator</a>
+        <p class="txt">Type your text, hit play, get a Star Wars-style scrolling opening crawl.</p>
+        <span class="go">
+            <a href="https://play.google.com/store/apps/details?id=star.crawl.creator" target="_blank" rel="noopener">Google Play</a>
+        </span>
+    </div>
+
+    <div class="mod" data-quest-slug="clippy-clicker">
+        <span class="head micro"><span>05</span><span class="state"></span></span>
+        <a class="name" href="../clippy-clicker.html">Clippy Clicker</a>
+        <p class="txt">Click the classic Windows XP paperclip, collect bonuses and unlock levels.</p>
+        <span class="go">
+            <a href="https://yandex.ru/games/app/361387" target="_blank" rel="noopener">Yandex Games</a>
+        </span>
+    </div>
+
+    <div class="mod" data-quest-slug="apr-apy-calculator">
+        <span class="head micro"><span>06</span><span class="state"></span></span>
+        <a class="name" href="../apr-apy-calculator.html">APR &amp; APY Calculator</a>
+        <p class="txt">Convert APR to APY (and back) and compare compounding periods, instantly.</p>
+        <span class="go">
+            <a href="https://play.google.com/store/apps/details?id=apr.apy" target="_blank" rel="noopener">Google Play</a>
+        </span>
+    </div>
+
+    <div class="mod" data-quest-slug="tickby">
+        <span class="head micro"><span>07</span><span class="state"></span></span>
+        <a class="name" href="../tickby.html">Tickby</a>
+        <p class="txt">Offline-first personal finance tracker. Fast entry, multi-currency, optional end-to-end encrypted sync, no ads.</p>
+        <span class="go">
+            <a href="https://tickby.app/" target="_blank" rel="noopener">Website</a>
+            <a href="https://play.google.com/store/apps/details?id=com.tickby.app" target="_blank" rel="noopener">Google Play</a>
+        </span>
+    </div>
+
+    <div class="mod" data-quest-slug="2dbattle-online">
+        <span class="head micro"><span>08</span><span class="state"></span></span>
+        <a class="name" href="../2dbattle-online.html">2D Battle Online</a>
+        <p class="txt">Multiplayer browser strategy inspired by Direct Strike: buy units and upgrades, armies fight on their own. 1v1, 2v2, 3v3. In development.</p>
+        <span class="go">
+            <a href="https://2dbattle.online/" target="_blank" rel="noopener">Website</a>
+        </span>
+    </div>
+
+</div>
+
+<h2>Developer accounts <em>Everything shipped</em></h2>
+<div class="accounts">
+    <a class="acc" href="https://play.google.com/store/apps/dev?id=8157193618392090410" target="_blank" rel="noopener"><span class="micro">Google Play</span><b>ikar</b></a>
+    <a class="acc" href="https://play.google.com/store/apps/dev?id=6873092196966236972" target="_blank" rel="noopener"><span class="micro">Google Play</span><b>Boring Games</b></a>
+    <a class="acc" href="https://apps.apple.com/us/developer/pavel-manzhos/id1606920971" target="_blank" rel="noopener"><span class="micro">App Store</span><b>Pavel Manzhos</b></a>
+    <a class="acc" href="https://yandex.com/games/developer/65822" target="_blank" rel="noopener"><span class="micro">Yandex Games</span><b>Скучные Игры</b></a>
+</div>
+
+<h2 id="contact">Contact <em>Open for offers</em></h2>
+<div class="cols">
+    <p class="info">
+        polygongameapp@gmail.com<br>
+        +7 (911) 999-99-99
+        <span>191180, Russia, Saint Petersburg, Fontanka 104, apartment 10</span>
+    </p>
+    <form id="contact-form" action="https://formsubmit.co/ae6775d4f2906c58be8596d3fe429d89" method="POST">
+        <input type="hidden" name="_subject" value="New message from ikarexe.github.io">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Name<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required maxlength="100" autocomplete="email"></label>
+        <label>Message<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+        <label>What is <span id="captcha-question">… + …</span>?<input type="number" id="captcha-answer" required inputmode="numeric" autocomplete="off"></label>
+        <div class="actions">
+            <button type="submit" id="contact-submit">Send</button>
+            <span id="contact-status" role="status" aria-live="polite"></span>
+        </div>
+    </form>
+</div>
+
+<footer class="micro">
+    <span>ikar © 2026</span>
+    <a href="../app-privacy-policy.html">App Privacy Policy</a>
+</footer>
+
+<script src="../contact-form.js" defer></script>
+</body>
+</html>

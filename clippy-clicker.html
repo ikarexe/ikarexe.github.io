@@ -13,7 +13,7 @@
         <meta property="og:url" content="https://ikarexe.github.io/clippy-clicker.html">
         <link rel="icon" href="data:,">
         <link href="style.css" rel="stylesheet" type="text/css" title="Stylesheet">
-        <script src="include.js"></script>
+        <script src="quest.js"></script>
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -32,7 +32,28 @@
     </head>
     <body>
 
-    <div id="header"></div>
+    <header>
+        <div class="top micro">
+            <span>Pavel Manzhos — game designer</span>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#projects">Works</a>
+                <a href="app-privacy-policy.html">Privacy</a>
+                <a href="ru/clippy-clicker.html">RU</a>
+            </nav>
+        </div>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Pavel Manzhos</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#projects">works</a>
+            <span aria-hidden="true">/</span>
+            <span class="crumb-current">Clippy Clicker</span>
+        </nav>
+
+        <h1>Clippy Clicker</h1>
+    </header>
+
 
     <div class="project-page-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></div>
 
@@ -49,7 +70,26 @@
     </div>
 
 
-    <div id="footer"></div>
+    <!-- Reward block. The note is what a visitor sees until quest.js sets
+         data-quest-done on <html>; the body below it stays hidden until all
+         eight project pages have been opened.
+         Draft copy — replace with your own production notes. -->
+    <section class="bonus">
+        <h2>Bonus
+            <b class="bonus-locked">Locked</b>
+            <b class="bonus-open">Unlocked</b>
+        </h2>
+        <p class="bonus-note">Bonus content — the reward for finishing the game on the home page.</p>
+        <div class="bonus-body">
+            <p>A browser clicker built on the Windows XP paperclip: click to earn, spend on bonuses, unlock the next level. Free, no install, runs in a tab.</p>
+        </div>
+    </section>
+
+    <footer>
+        <span>Pavel Manzhos © 2026</span>
+        <a href="mailto:polygongameapp@gmail.com">polygongameapp@gmail.com</a>
+    </footer>
+
 
     </body>
 </html>

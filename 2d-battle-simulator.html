@@ -13,7 +13,7 @@
         <meta property="og:url" content="https://ikarexe.github.io/2d-battle-simulator.html">
         <link rel="icon" href="data:,">
         <link href="style.css" rel="stylesheet" type="text/css" title="Stylesheet">
-        <script src="include.js"></script>
+        <script src="quest.js"></script>
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -32,7 +32,28 @@
     </head>
     <body>
 
-    <div id="header"></div>
+    <header>
+        <div class="top micro">
+            <span>Pavel Manzhos — game designer</span>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#projects">Works</a>
+                <a href="app-privacy-policy.html">Privacy</a>
+                <a href="ru/2d-battle-simulator.html">RU</a>
+            </nav>
+        </div>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Pavel Manzhos</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#projects">works</a>
+            <span aria-hidden="true">/</span>
+            <span class="crumb-current">2D Battle Simulator: Tabs</span>
+        </nav>
+
+        <h1>2D Battle Simulator: Tabs</h1>
+    </header>
+
 
     <div class="project-page-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14"/><path d="M19 5L5 19"/><path d="M15.5 19.5l4-4"/><path d="M4.5 15.5l4 4"/></svg></div>
 
@@ -56,7 +77,26 @@
     </div>
 
 
-    <div id="footer"></div>
+    <!-- Reward block. The note is what a visitor sees until quest.js sets
+         data-quest-done on <html>; the body below it stays hidden until all
+         eight project pages have been opened.
+         Draft copy — replace with your own production notes. -->
+    <section class="bonus">
+        <h2>Bonus
+            <b class="bonus-locked">Locked</b>
+            <b class="bonus-open">Unlocked</b>
+        </h2>
+        <p class="bonus-note">Bonus content — the reward for finishing the game on the home page.</p>
+        <div class="bonus-body">
+            <p>Three ways to play one simulation: a 100-level campaign, a Zombie Mode, and a Sandbox with no rules at all — you place both armies yourself, press start, and the fight resolves without you.</p>
+        </div>
+    </section>
+
+    <footer>
+        <span>Pavel Manzhos © 2026</span>
+        <a href="mailto:polygongameapp@gmail.com">polygongameapp@gmail.com</a>
+    </footer>
+
 
     </body>
 </html>

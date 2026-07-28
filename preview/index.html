@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ikar — home page variants</title>
+<link rel="icon" href="data:,">
+<script src="../quest.js"></script>
+<style>
+:root {
+    --bg: #fbfbfa;
+    --ink: #14171a;
+    --dim: #6f7680;
+    --line: #e3e4e6;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root { --bg: #101215; --ink: #d7dade; --dim: #7d848d; --line: #23272c; }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-text-size-adjust: 100%; }
+body { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+a { color: inherit; }
+
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -.03em; margin: 0 0 .4rem; }
+.lede { color: var(--dim); margin: 0 0 2rem; max-width: 60ch; }
+
+h2 { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); border-top: 1px solid var(--line); padding-top: .8rem; margin: 3rem 0 1rem; }
+
+.list { display: grid; gap: .8rem; }
+
+.item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: .2rem 1rem;
+    align-items: baseline;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.item:hover { border-color: var(--ink); transform: translateY(-2px); }
+.item .n { font-family: var(--mono); font-size: .78rem; color: var(--dim); }
+.item .t { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.item .d { grid-column: 2; color: var(--dim); font-size: .88rem; margin: 0; }
+.item .f { grid-column: 2; font-family: var(--mono); font-size: .7rem; color: var(--dim); margin-top: .35rem; }
+
+.status { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-family: var(--mono); font-size: .78rem; color: var(--dim); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
+.status b { color: var(--ink); }
+.track { flex: 1 1 8rem; height: 4px; background: var(--line); border-radius: 99px; position: relative; overflow: hidden; }
+.track::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: var(--ink); transition: width .5s ease; }
+.reset { background: none; border: 0; font: inherit; color: var(--dim); text-decoration: underline; cursor: pointer; padding: 0; }
+
+ol, ul { color: var(--dim); padding-left: 1.2rem; }
+li { margin-bottom: .3rem; }
+code { font-family: var(--mono); font-size: .85em; background: var(--line); border-radius: 4px; padding: .1em .35em; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<h1>Home page variants</h1>
+<p class="lede">
+    Each variant is a standalone page carrying the full content of the home page.
+    Open them, compare, pick one: it then moves into <code>index.html</code> and
+    <code>style.css</code>.
+</p>
+
+<div class="status">
+    <span>Game progress: <b data-quest-count>0</b>/<b data-quest-total>8</b></span>
+    <span class="track" data-quest-bar></span>
+    <button class="reset" type="button" data-quest-reset>reset</button>
+</div>
+
+<h2>Variants</h2>
+<div class="list">
+
+    <a class="item" href="v1-terminal.html">
+        <span class="n">01</span>
+        <span class="t">Devlog</span>
+        <p class="d">One monospace face, one column, dotted leaders like a book's table of contents. Hierarchy comes from case and tracking, not colour.</p>
+        <span class="f">SF Mono / system mono · reward: the terminal lights up phosphor green</span>
+    </a>
+
+    <a class="item" href="v2-editorial.html">
+        <span class="n">02</span>
+        <span class="t">Editorial</span>
+        <p class="d">A printed index of works: large Instrument Serif, roman numerals, italics instead of bold, nothing but rules and white space.</p>
+        <span class="f">Instrument Serif + system sans · reward: a second ink joins the press — vermilion</span>
+    </a>
+
+    <a class="item" href="v3-grid.html">
+        <span class="n">03</span>
+        <span class="t">Grid</span>
+        <p class="d">A Swiss 12-column grid, neo-grotesque at two sizes, hairlines instead of cards. The page's only colour is the signal one, and it is switched off.</p>
+        <span class="f">Helvetica Neue / Inter · reward: the signal red switches on</span>
+    </a>
+
+    <a class="item" href="v4-oversize.html">
+        <span class="n">04</span>
+        <span class="t">Oversize</span>
+        <p class="d">Typography as the interface: the name fills the screen, projects are edge-to-edge lines, weight shifts under the cursor. Not a single button, not a single card.</p>
+        <span class="f">System UI, weights 200→800 · reward: the page turns inside out and gains a gradient</span>
+    </a>
+
+    <a class="item" href="v5-arcade.html">
+        <span class="n">05</span>
+        <span class="t">Arcade</span>
+        <p class="d">A calm page with a game HUD: eight progress segments pinned to the top, the pixel face only in labels, readable text in a plain sans.</p>
+        <span class="f">Silkscreen (labels only) + system sans · reward: night mode and coin gold</span>
+    </a>
+
+</div>
+
+<h2>Grid family — four takes on variant 03</h2>
+<div class="list">
+
+    <a class="item" href="v6-table.html">
+        <span class="n">06</span>
+        <span class="t">Table</span>
+        <p class="d">If the work is a data set, set it as one: a single ruled table with column headings in the smallest type on the page, tabular figures, zebra rows. Reading down a column is the point.</p>
+        <span class="f">Helvetica + system mono · reward: the ledger runs in blue and every row reads “opened”</span>
+    </a>
+
+    <a class="item" href="v7-poster.html">
+        <span class="n">07</span>
+        <span class="t">Poster</span>
+        <p class="d">The grid at poster scale: section heads are solid bars with knocked-out type, project numerals run at display size — and they are drawn as outlines until you open the page.</p>
+        <span class="f">Helvetica 800 · reward: the poster is reprinted on black stock in fluorescent yellow</span>
+    </a>
+
+    <a class="item" href="v8-modular.html">
+        <span class="n">08</span>
+        <span class="t">Modular</span>
+        <p class="d">Six columns with deliberately uneven spans, so the page reads as a composition, not a list. Each opened project flips its module to a solid block — the grid fills in as you play.</p>
+        <span class="f">Helvetica 800 · reward: all eight blocks reprint in Klein blue</span>
+    </a>
+
+    <a class="item" href="v9-spec.html">
+        <span class="n">09</span>
+        <span class="t">Spec</span>
+        <p class="d">The construction left visible: column ruler, block references, dimension notes. The page is built on eight columns — one per project — so the ruler at the top is also the HUD.</p>
+        <span class="f">Helvetica + mono annotations · reward: the sheet comes back from proof, marked in red</span>
+    </a>
+
+</div>
+
+<h2>Grid family — three takes where finishing the game animates the background</h2>
+<div class="list">
+
+    <a class="item" href="v10-grid-live.html">
+        <span class="n">10</span>
+        <span class="t">Live Grid</span>
+        <p class="d">Variant 03 exactly, until you finish it: then the blueprint grid starts drifting and a radar sweep crosses the page. Every cleared project gets a corner ribbon, and the masthead splits RGB when you touch it.</p>
+        <span class="f">Helvetica Neue · two composited layers, transform only</span>
+    </a>
+
+    <a class="item" href="v11-grid-particles.html">
+        <span class="n">11</span>
+        <span class="t">Particle System</span>
+        <p class="d">Three parallax sheets of drifting dots at different depths — a particle field standing in for the ones I build in Unity. Finishing also unlocks a New Game+ credits block at the foot of the page.</p>
+        <span class="f">Helvetica Neue · three tiled gradients, no canvas, no JS</span>
+    </a>
+
+    <a class="item" href="v12-grid-shader.html">
+        <span class="n">12</span>
+        <span class="t">Shader Pass</span>
+        <p class="d">The strongest reward: the page is graded to near-black and three blurred lights orbit slowly behind the grid, while the wordmark runs its own gradient pass.</p>
+        <span class="f">Helvetica Neue · blur rasterised once, then only moved</span>
+    </a>
+
+</div>
+
+<h2>How the game works</h2>
+<ul>
+    <li>Visiting a project page = 1 point. Counted by <code>quest.js</code> (4.5 KB, ~1.6 KB gzipped, no dependencies), already included on all eight project pages and on the current home page.</li>
+    <li>Progress lives in <code>localStorage</code> under the key <code>ikar.quest.v1</code> — local only, nothing is sent anywhere.</li>
+    <li>The script sets <code>data-quest="N"</code> on <code>&lt;html&gt;</code>, and <code>data-quest-done</code> on the eighth. Every reward state is CSS reacting to that attribute: no timers, no JS animation, no repaint.</li>
+    <li>The attribute is set before the first paint, so a player who finished the game never sees the old theme flash.</li>
+    <li>The markup hooks in through attributes: <code>data-quest-slug</code>, <code>data-quest-count</code>, <code>data-quest-total</code>, <code>data-quest-bar</code>, <code>data-quest-reset</code> — which is why one script serves every variant.</li>
+</ul>
+
+<h2>How to check it</h2>
+<ol>
+    <li>Open any variant.</li>
+    <li>Walk through the projects — the counter grows, the card gets marked, the latest find is highlighted once.</li>
+    <li>On the eighth project go back to the home page: the design switches to its reward state.</li>
+    <li>The “reset” button clears the progress.</li>
+</ol>
+
+</body>
+</html>

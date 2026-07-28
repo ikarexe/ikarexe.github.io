@@ -1,223 +1,703 @@
-* {
-	--backgroundcolor: #fff;
-    --prebackgroundcolor: #ededed;
-    --textcolor: #171717;
-	--subduedcolor: #444444;
-    --highlightcolor: #a3a3a3;
-    --shadowcolor: rgba(0, 0, 0, 0.08);
+/* ikar — site stylesheet
+   ------------------------------------------------------------------
+   One neo-grotesque for content, one monospace for labels and data.
+   Hairlines instead of boxes, tables instead of cards, and a single
+   signal colour that stays switched off until the Project Quest is
+   finished (see quest.js). Every page — home, project, policy —
+   is built out of the same handful of blocks below. */
+
+:root {
+    --bg: #ffffff;
+    --ink: #000000;
+    --dim: #767676;
+    --line: #dcdcdc;
+    --zebra: #fafafa;
+    --sig: #000000;
+    --grotesk: "Helvetica Neue", Helvetica, Inter, "Segoe UI", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, "Roboto Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
-    * {
-		--backgroundcolor: #1a1a1a;
-		--prebackgroundcolor: #2f2f2f;
-		--textcolor: #aaa;
-		--subduedcolor: #c9c9c9;
-		--highlightcolor: #a3a3a3;
-		--shadowcolor: rgba(0, 0, 0, 0.4);
+    :root {
+        --bg: #0a0a0a;
+        --ink: #f2f2f2;
+        --dim: #8a8a8a;
+        --line: #242424;
+        --zebra: #101010;
+        --sig: #f2f2f2;
     }
 }
 
-.lastupdate {
-    font-size: 80%;
-    text-align: left;
-    color: #555555;
+/* Project Quest reward: opening all eight project pages switches the
+   ledger into colour. One variable does the whole job, so a returning
+   player costs nothing extra to render. */
+
+html[data-quest-done] {
+    --sig: #0f6fff;
+    --line: #b9d4ff;
+    --zebra: #f2f7ff;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-quest-done] {
+        --sig: #4d97ff;
+        --line: #16304f;
+        --zebra: #0c1420;
+    }
+}
+
+* {
+    box-sizing: border-box;
 }
 
 html {
-    font-family: sans-serif;
-    background: var(--backgroundcolor);
-    max-width: 70ch;
-    padding: 1em;
-    margin: auto;
-    line-height: 1.75;
-    color: var(--textcolor);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--grotesk);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+    transition: background 0.4s ease, color 0.4s ease;
 }
 
-h1 {
-    text-align: center;
-    font-size: 2em;
+body {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 6rem;
 }
 
-h2 {
-    margin-bottom: 0;
+a {
+    color: inherit;
 }
 
-p {
-    margin-block: 0.2em;
+/* The measure is narrower than the grid: text columns stay readable
+   even though tables run the full width. */
+
+p, ul, ol, blockquote {
+    max-width: 64ch;
 }
 
-img {
-    width: 100%;
-    padding-bottom: 0.2em;
+/* Smallest type on the page: labels, column heads, meta. */
+
+.micro, .lastupdate, .breadcrumbs, footer {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
 }
 
-code {
-    background: var(--prebackgroundcolor);
-}
+/* ── header ─────────────────────────────────────────────────────── */
 
-pre {
-    background: var(--prebackgroundcolor);
-    padding: 2px 4px;
-    overflow: auto;
-}
-
-video {
-    width: 100%;
-}
-
-blockquote {
-    font-style: italic;
-    font-size: 90%;
-    border-left: 3px solid;
-    padding-left: 1em;
-}
-
-footer {
-    margin-top: 2em;
-    text-align: center;
-    font-size: 80%;
-    padding: 0.5rem;
-    color: var(--subduedcolor);
-}
-
-nav {
-    text-align: center;
-    font-size: 12pt;
-}
-
-header a {
-    color: red;
-}
-
-a:link, a:visited {
-  color:  var(--subduedcolor);
-}
-
-a:hover {
-  color: var(--highlightcolor);
-}
-
-/* Project cards */
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.8em;
-    margin-top: 0.8em;
-}
-
-.project-card {
+.top {
     display: flex;
-    flex-direction: column;
-    gap: 0.35em;
-    border: 1px solid var(--prebackgroundcolor);
-    border-radius: 12px;
-    padding: 1em;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.5rem;
 }
 
-.project-card:hover {
-    border-color: var(--highlightcolor);
-    transform: scale(1.03);
+.top nav {
+    display: flex;
+    gap: 1.2rem;
 }
 
-.project-icon {
-    line-height: 0;
-    color: var(--subduedcolor);
-    transition: color 0.2s ease;
-}
-
-.project-icon svg {
-    width: 30px;
-    height: 30px;
-}
-
-.project-card:hover .project-icon {
-    color: var(--textcolor);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .project-card, .project-icon,
-    .store-links a, .store-links a::after,
-    .dev-link, .breadcrumbs a {
-        transition: none;
-    }
-
-    .project-card:hover,
-    .dev-link:hover {
-        transform: none;
-    }
-}
-
-a.project-title:link, a.project-title:visited {
-    color: var(--textcolor);
-    font-weight: 600;
+.top a {
     text-decoration: none;
 }
 
-a.project-title:hover {
-    color: var(--highlightcolor);
+.top a:hover {
+    color: var(--sig);
 }
 
-.project-desc {
-    font-size: 85%;
-    color: var(--subduedcolor);
-    flex-grow: 1;
+.lastupdate {
+    margin-top: 1rem;
 }
+
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-top: 1.4rem;
+}
+
+.breadcrumbs a {
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    color: var(--sig);
+}
+
+.breadcrumbs .crumb-current {
+    color: var(--ink);
+}
+
+h1 {
+    font-size: clamp(1.9rem, 5.5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 1.6rem 0 0;
+}
+
+/* The home page names itself rather than repeating its SEO title. */
+
+body[data-h1] h1 {
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    letter-spacing: -0.05em;
+    margin-top: 2.2rem;
+}
+
+/* The byline sits under the wordmark: the site signs itself "ikar", the
+   line below says who that actually is. */
+
+h1 small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.7;
+    color: var(--dim);
+    margin-top: 0.9rem;
+}
+
+/* ── sections and prose ─────────────────────────────────────────── */
+
+h2 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    border-top: 1px solid var(--ink);
+    padding-top: 0.5rem;
+    margin: 3.5rem 0 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: none;
+}
+
+h2 b {
+    color: var(--ink);
+    font-weight: 400;
+}
+
+h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 2rem 0 0.4rem;
+}
+
+p {
+    margin: 0 0 0.9rem;
+}
+
+ul, ol {
+    margin: 0 0 0.9rem;
+    padding-left: 1.1rem;
+}
+
+li {
+    margin-bottom: 0.25rem;
+}
+
+strong, b {
+    font-weight: 700;
+}
+
+blockquote {
+    border-left: 1px solid var(--line);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    color: var(--dim);
+}
+
+code, pre {
+    font-family: var(--mono);
+    font-size: 0.85em;
+}
+
+pre {
+    background: var(--zebra);
+    border: 1px solid var(--line);
+    padding: 0.6rem 0.8rem;
+    overflow: auto;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* The lead paragraph plus its fact column, used under the wordmark. */
+
+.summary {
+    display: grid;
+    grid-template-columns: minmax(18rem, 2fr) minmax(14rem, 1fr);
+    gap: 1.5rem 3rem;
+    margin-top: 1.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.summary p {
+    margin: 0;
+    max-width: 54ch;
+}
+
+.kv {
+    display: grid;
+    align-content: start;
+    max-width: none;
+}
+
+.kv div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.3rem 0;
+}
+
+.kv b {
+    font-weight: 500;
+    text-align: right;
+}
+
+.kv a {
+    text-decoration: none;
+}
+
+.kv a:hover {
+    color: var(--sig);
+}
+
+@media (max-width: 760px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── tables ─────────────────────────────────────────────────────── */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+thead th {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: left;
+    padding: 0 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--ink);
+    white-space: nowrap;
+}
+
+thead th:last-child,
+tbody td:last-child {
+    padding-right: 0;
+    text-align: right;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--zebra);
+}
+
+tbody tr:hover {
+    background: color-mix(in oklab, var(--sig) 8%, transparent);
+}
+
+tbody td {
+    padding: 0.9rem 1rem 0.9rem 0;
+    vertical-align: top;
+}
+
+/* The rail column: the project's mark on the works table, a plain letter
+   on the accounts table below it. */
+
+td.no {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--dim);
+    width: 4.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+tr[data-found] td.no {
+    color: var(--sig);
+}
+
+td.no .mark {
+    display: block;
+    width: 42px;
+    height: 42px;
+    color: var(--dim);
+}
+
+tr[data-found] td.no .mark {
+    color: var(--sig);
+}
+
+/* Present to a screen reader, absent to everyone else. */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+td.what {
+    width: 46%;
+}
+
+td.what a {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+td.what a:hover {
+    color: var(--sig);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+td.what p {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: var(--dim);
+    max-width: 46ch;
+}
+
+td.where {
+    width: 20%;
+}
+
+td.where a {
+    display: flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--dim);
+}
+
+td.where a:hover {
+    color: var(--sig);
+}
+
+/* State column: written by CSS off the quest attribute, so the markup
+   carries no wording of its own. */
+
+td.state, td.ext {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    white-space: nowrap;
+    width: 8rem;
+}
+
+td.state::after {
+    content: "— unopened";
+}
+
+tr[data-found] td.state {
+    color: var(--sig);
+}
+
+tr[data-found] td.state::after {
+    content: "✓ opened";
+}
+
+/* The state column is written by CSS, so it has to be translated here —
+   the Russian pages carry lang="ru". */
+
+html[lang="ru"] td.state::after {
+    content: "— не открыт";
+}
+
+html[lang="ru"] tr[data-found] td.state::after {
+    content: "✓ открыт";
+}
+
+tr[data-found-new] {
+    animation: row-flash 1.3s ease-out;
+}
+
+@keyframes row-flash {
+    from { background: color-mix(in oklab, var(--sig) 28%, transparent); }
+}
+
+@media (max-width: 760px) {
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        display: grid;
+        grid-template-columns: 3rem 1fr;
+        gap: 0 0.5rem;
+        padding: 0.9rem 0;
+    }
+
+    tbody td {
+        padding: 0;
+        width: auto !important;
+    }
+
+    td.no {
+        grid-row: span 3;
+    }
+
+    td.where {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        margin-top: 0.4rem;
+    }
+
+    td.state, td.ext {
+        text-align: left !important;
+        margin-top: 0.3rem;
+    }
+}
+
+/* ── project quest ──────────────────────────────────────────────── */
+
+.tally {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.tally .n {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+}
+
+.tally .n b {
+    color: var(--sig);
+}
+
+.track {
+    height: 10px;
+    border: 1px solid var(--line);
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.track::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--p, 0) * 100%);
+    background: var(--sig);
+    transition: width 0.5s cubic-bezier(0.3, 1, 0.4, 1);
+}
+
+.reset {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.reset:hover {
+    color: var(--sig);
+}
+
+.stamp {
+    display: none;
+    border: 2px solid var(--sig);
+    color: var(--sig);
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.2rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    max-width: none;
+}
+
+html[data-quest-done] .stamp {
+    display: block;
+}
+
+html[data-quest-fresh] .stamp {
+    animation: stamp-wipe 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+@keyframes stamp-wipe {
+    from { clip-path: inset(0 100% 0 0); }
+}
+
+/* Reward content: every project page carries a bonus block. Locked, it
+   stays on the page as a greyed-out, unreachable panel that says only what
+   it is and how it opens. Unlocked, it keeps the same quiet shape — a tint
+   and a rule in the signal colour, not a loud filled banner. */
+
+.bonus {
+    --bonus-line: var(--line);
+    --bonus-tint: transparent;
+    background: var(--bonus-tint);
+    border: 1px solid var(--bonus-line);
+    padding: 1.4rem 1.5rem 1.6rem;
+    margin-top: 3.5rem;
+    transition: opacity 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+}
+
+.bonus h2 {
+    border-top: 0;
+    padding-top: 0;
+    margin: 0 0 0.9rem;
+}
+
+.bonus p {
+    max-width: 60ch;
+}
+
+.bonus p:last-child {
+    margin-bottom: 0;
+}
+
+/* Locked: dimmed down, with nothing inside to select or click. */
+
+html:not([data-quest-done]) .bonus {
+    opacity: 0.45;
+    color: var(--dim);
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+}
+
+html:not([data-quest-done]) .bonus h2 b {
+    color: inherit;
+}
+
+/* Unlocked: the signal colour, used sparingly. */
+
+html[data-quest-done] .bonus {
+    --bonus-line: color-mix(in oklab, var(--sig) 30%, transparent);
+    --bonus-tint: color-mix(in oklab, var(--sig) 5%, transparent);
+    border-left: 2px solid color-mix(in oklab, var(--sig) 60%, transparent);
+}
+
+/* Which half of the heading applies. */
+
+.bonus-open { display: none; }
+html[data-quest-done] .bonus-open { display: inline; }
+html[data-quest-done] .bonus-locked { display: none; }
+
+/* The note explains the lock, the body is the reward itself, and exactly
+   one of the two is shown. Both ship in the markup — the lock is a piece
+   of staging, not a secret, and view-source has always been able to read
+   past it. */
+
+.bonus-note {
+    color: var(--dim);
+}
+
+html[data-quest-done] .bonus-note { display: none; }
+html:not([data-quest-done]) .bonus-body { display: none; }
+
+.bonus-body {
+    max-width: 62ch;
+}
+
+html[data-quest-fresh] .bonus-body {
+    animation: bonus-reveal 0.7s ease-out;
+}
+
+@keyframes bonus-reveal {
+    from { opacity: 0; filter: blur(6px); }
+}
+
+/* ── store links (project pages) ────────────────────────────────── */
 
 .store-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5em;
-    margin-top: 0.4em;
+    gap: 0.4rem 1.5rem;
+    margin: 0.6rem 0 1rem;
 }
 
-.store-links a:link, .store-links a:visited {
-    display: inline-flex;
+.store-links a {
+    display: flex;
     align-items: center;
-    font-size: 85%;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     text-decoration: none;
-    color: var(--textcolor);
-    border: 1px solid var(--prebackgroundcolor);
-    border-radius: 999px;
-    padding: 0.3em 1em;
-    white-space: nowrap;
-    transition: border-color 0.2s ease;
-}
-
-.store-links a::after {
-    content: "\2197";
-    display: inline-block;
-    width: 0;
-    opacity: 0;
-    overflow: hidden;
-    transform: translateX(-4px);
-    transition: width 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+    color: var(--dim);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.15rem;
 }
 
 .store-links a:hover {
-    color: var(--textcolor);
-    border-color: var(--highlightcolor);
+    color: var(--sig);
+    border-color: var(--sig);
 }
 
-.store-links a:hover::after {
-    width: 1em;
-    opacity: 1;
-    transform: none;
+.store-note {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
 }
 
-/* Store icons
-   Picked by link target, so any link in .store-links / .dev-links gets its
-   store mark for free. Drawn as a mask so the glyph inherits the text colour
-   in both themes. The globe here is the fallback for plain websites. */
+/* Store marks, picked by link target and drawn as a mask so the glyph
+   inherits the surrounding colour. The globe is the plain-website
+   fallback. */
 
-:is(.store-links a, .dev-link)::before {
+:is(.store-links a, td.where a)::before {
     content: "";
     flex: none;
     width: 1em;
     height: 1em;
-    margin-right: 0.45em;
+    margin-right: 0.5em;
     background-color: currentColor;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
@@ -225,138 +705,79 @@ a.project-title:hover {
     mask-image: var(--store-icon);
 }
 
-:is(.store-links a, .dev-link) {
+:is(.store-links a, td.where a) {
     --store-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M12 3a14 14 0 0 1 4 9 14 14 0 0 1-4 9 14 14 0 0 1-4-9 14 14 0 0 1 4-9z'/%3E%3C/svg%3E");
 }
 
-:is(.store-links a, .dev-link)[href*="apps.apple.com"] {
+:is(.store-links a, td.where a)[href*="apps.apple.com"] {
     --store-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M16.4 1.5c0 1.1-.4 2.2-1.2 3-.9.9-2 1.5-3 1.4-.1-1.1.4-2.2 1.2-3 .8-.9 2.1-1.5 3-1.4zM20.9 17.1c-.5 1.2-.8 1.7-1.4 2.7-.9 1.4-2.2 3.2-3.7 3.2-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3C2.3 16 1.7 11.2 3.3 8.7c1.1-1.8 2.9-2.8 4.5-2.8 1.7 0 2.7.9 4.1.9 1.3 0 2.2-.9 4.1-.9 1.5 0 3 .8 4.1 2.2-3.6 2-3 7.1.8 9z'/%3E%3C/svg%3E");
 }
 
-:is(.store-links a, .dev-link)[href*="play.google.com"] {
+:is(.store-links a, td.where a)[href*="play.google.com"] {
     --store-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 2.2 13.2 12 3 21.8z'/%3E%3Cpath d='M3.9 1.5 16.9 9.2 14 11.7z'/%3E%3Cpath d='M3.9 22.5 16.9 14.8 14 12.3z'/%3E%3Cpath d='M17.8 9.8 20.9 11.5a.6.6 0 0 1 0 1L17.8 14.2 15.4 12z'/%3E%3C/svg%3E");
 }
 
-:is(.store-links a, .dev-link)[href*="yandex"] {
+:is(.store-links a, td.where a)[href*="yandex"] {
     --store-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 6.5h-11a4.5 4.5 0 0 0-4.4 3.6l-1 5A3.5 3.5 0 0 0 4.5 19c1 0 2-.5 2.6-1.3L8.4 16h7.2l1.3 1.7c.6.8 1.6 1.3 2.6 1.3a3.5 3.5 0 0 0 3.4-4.2l-1-5a4.5 4.5 0 0 0-4.4-3.6z'/%3E%3Cpath d='M7 11.5v2M6 12.5h2M16 11h.01M18 13h.01'/%3E%3C/svg%3E");
 }
 
-:is(.store-links a, .dev-link)[href*="t.me"] {
+:is(.store-links a, td.where a)[href*="t.me"] {
     --store-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M22 3.2 2.6 11c-.9.4-.9 1.6.1 1.9l4.7 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.5-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7L23.3 4.3c.2-.8-.6-1.4-1.3-1.1zM9.6 14.3l8.8-6.8-6.9 7.6-.4 3.3z'/%3E%3C/svg%3E");
 }
 
-/* Developer accounts — the page's primary links, so they read as solid
-   buttons rather than the outlined pills used for store links. */
+/* ── project page mark ──────────────────────────────────────────── */
 
-.dev-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 0.6em;
-    margin-top: 0.8em;
+.project-page-icon {
+    line-height: 0;
+    margin: 1.6rem 0 1.4rem;
+    color: var(--sig);
 }
 
-.dev-link:link, .dev-link:visited {
-    display: flex;
-    align-items: center;
-    color: var(--textcolor);
-    text-decoration: none;
-    background: var(--prebackgroundcolor);
-    border: 1px solid transparent;
-    border-radius: 12px;
-    padding: 0.7em 1em;
-    box-shadow: 0 1px 3px var(--shadowcolor);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+.project-page-icon svg {
+    width: 40px;
+    height: 40px;
 }
 
-.dev-link:hover {
-    color: var(--textcolor);
-    border-color: var(--highlightcolor);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px var(--shadowcolor);
+/* ── contact form ───────────────────────────────────────────────── */
+
+/* Form and contacts are stacked, not columned, so both are held to a
+   sane measure rather than stretched across the full grid. */
+
+.contact-form,
+.contacts {
+    max-width: 42rem;
 }
-
-.dev-link::before {
-    width: 1.5em;
-    height: 1.5em;
-    margin-right: 0.7em;
-}
-
-.dev-link-store {
-    display: block;
-    font-size: 80%;
-    line-height: 1.2;
-    color: var(--subduedcolor);
-}
-
-.dev-link-name {
-    display: block;
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-/* Breadcrumbs */
-
-.breadcrumbs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5em;
-    font-size: 85%;
-    margin-top: 0.5em;
-    color: var(--highlightcolor);
-}
-
-.breadcrumbs a:link, .breadcrumbs a:visited {
-    color: var(--subduedcolor);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.breadcrumbs a:hover {
-    color: var(--highlightcolor);
-}
-
-.breadcrumbs .crumb-current {
-    color: var(--textcolor);
-    font-weight: 600;
-}
-
-/* Contact form */
 
 .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8em;
-    border: 1px solid var(--prebackgroundcolor);
-    border-radius: 12px;
-    padding: 1em;
-    margin-top: 0.8em;
+    display: grid;
+    gap: 0.9rem;
 }
 
 .contact-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2em;
-    font-size: 85%;
-    color: var(--subduedcolor);
+    display: grid;
+    gap: 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
 }
 
 .contact-form input,
 .contact-form textarea {
     font: inherit;
-    font-size: 100%;
-    color: var(--textcolor);
-    background: var(--backgroundcolor);
-    border: 1px solid var(--prebackgroundcolor);
-    border-radius: 8px;
-    padding: 0.4em 0.6em;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 0.5rem 0.6rem;
     transition: border-color 0.2s ease;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
     outline: none;
-    border-color: var(--highlightcolor);
+    border-color: var(--sig);
 }
 
 .contact-form textarea {
@@ -372,58 +793,58 @@ a.project-title:hover {
 .contact-form-actions {
     display: flex;
     align-items: center;
-    gap: 0.8em;
+    gap: 1rem;
 }
 
 .contact-form button {
-    font: inherit;
-    font-size: 85%;
-    color: var(--textcolor);
-    background: var(--prebackgroundcolor);
-    border: none;
-    border-radius: 999px;
-    padding: 0.3em 1.4em;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--sig);
+    border: 0;
+    padding: 0.75rem 1.8rem;
     cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-.contact-form button:hover {
-    color: var(--highlightcolor);
 }
 
 .contact-form button:disabled {
-    color: var(--highlightcolor);
+    opacity: 0.5;
     cursor: default;
 }
 
 #contact-status {
-    font-size: 85%;
-}
-
-#contact-status.status-ok {
-    color: var(--subduedcolor);
+    font-size: 0.78rem;
+    color: var(--dim);
 }
 
 #contact-status.status-error {
-    color: #d05050;
+    color: #d33;
+}
+
+/* ── footer ─────────────────────────────────────────────────────── */
+
+footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--ink);
+    padding-top: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+footer a {
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--sig);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .contact-form input,
-    .contact-form textarea,
-    .contact-form button {
-        transition: none;
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
-}
-
-.project-page-icon {
-    text-align: center;
-    line-height: 0;
-    margin-block: 0.8em;
-    color: var(--subduedcolor);
-}
-
-.project-page-icon svg {
-    width: 56px;
-    height: 56px;
 }
