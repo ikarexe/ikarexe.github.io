@@ -72,7 +72,7 @@
             By day — a game designer: inventing mechanics, tuning balance and answering for
             how a game feels in your hands. By night — a one-man studio forging mobile games
             and apps that have been downloaded by hundreds of thousands of players. Powered
-            by two ancient forces: <strong>kvass</strong> and <strong>money</strong>.
+            by two ancient forces: <strong>kvass</strong> and <strong>money</strong>
         </p>
         <div class="kv micro">
             <div><span>Products</span><b>8</b></div>
@@ -257,6 +257,61 @@
         </div>
     </form>
 
+    <h2 id="support">Buy me a kvass <b>Crypto — so all the kvass reaches me</b></h2>
+
+    <p class="support-lead">
+        Everything here is free and ad-free, and nothing is promised in
+        return — no locked posts, no perks. Each address takes any token on
+        its network, so send whatever you think fits. Click the address, or
+        the word copy, to put it on your clipboard.
+    </p>
+
+    <!-- Two ways to copy: the address itself and the word in the last
+         column. Both are real buttons, so they take focus and answer Enter;
+         a row has one address, and it lives in data-copy on the first of
+         them.
+
+         That last word is written by CSS off the data-copied attribute, like
+         the state column on the works table above. Both languages live in
+         the stylesheet, so this markup carries no wording for it — which is
+         why the button needs an aria-label: without one it would have no
+         accessible name at all. -->
+    <table>
+        <thead>
+            <tr><th><span class="visually-hidden">No</span></th><th>Address</th><th>Network</th><th><span class="visually-hidden">Copy state</span></th></tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td class="no">1</td>
+                <td class="what">
+                    <button class="support-addr" type="button" data-copy="UQClJkW3TdJEnhFam4Wnpe6h_1ewD8wvvWm4hJtwynkjoWPz">UQClJkW3TdJEnhFam4Wnpe6h_1ewD8wvvWm4hJtwynkjoWPz</button>
+                </td>
+                <td class="where"><span class="micro">TON</span></td>
+                <td class="copy"><button class="support-copy" type="button" aria-label="Copy address"></button></td>
+            </tr>
+
+            <tr>
+                <td class="no">2</td>
+                <td class="what">
+                    <button class="support-addr" type="button" data-copy="0x875E0Faed58DfD72BcbA894AC07bB904559b73cF">0x875E0Faed58DfD72BcbA894AC07bB904559b73cF</button>
+                </td>
+                <td class="where"><span class="micro">Ethereum</span></td>
+                <td class="copy"><button class="support-copy" type="button" aria-label="Copy address"></button></td>
+            </tr>
+
+            <tr>
+                <td class="no">3</td>
+                <td class="what">
+                    <button class="support-addr" type="button" data-copy="TXDijcWG9pGq8NxyNvvrGvJA5QC6amKNSn">TXDijcWG9pGq8NxyNvvrGvJA5QC6amKNSn</button>
+                </td>
+                <td class="where"><span class="micro">Tron</span></td>
+                <td class="copy"><button class="support-copy" type="button" aria-label="Copy address"></button></td>
+            </tr>
+
+        </tbody>
+    </table>
+
     <h2 id="contacts">Contacts <b>If writing directly is easier</b></h2>
 
     <div class="kv micro contacts">
@@ -266,6 +321,7 @@
     </div>
 
     <script src="contact-form.js" defer></script>
+    <script src="donate.js" defer></script>
 
     <footer>
         <span>Pavel Manzhos © 2026</span>

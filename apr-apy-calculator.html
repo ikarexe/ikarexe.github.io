@@ -67,19 +67,58 @@
         <a href="https://play.google.com/store/apps/details?id=apr.apy" target="_blank">Google Play</a>
     </div>
 
+    <h2>Origin story</h2>
+    <p>
+        I built this app while I was into crypto: trading, exchanges,
+        transfers, DeFi, staking.
+    </p>
+    <p>
+        I was doing some pretty risky decentralized coin staking — at a
+        minimum of 10,000% (ten thousand percent) APY. With numbers like that
+        you can't help but think of Warren Buffett and his compound-interest
+        chart: at 3–10% a year, compounding pays off, but only over decades.
+        Here, interest could accrue every single second — and it got
+        interesting to work out when it was optimal to withdraw it and roll
+        it back into the principal, so it would start earning interest too.
+    </p>
+    <p>
+        I went looking for calculators, but ones that compute interest for
+        periods shorter than a month barely exist (and fair enough, who'd
+        need that? :]) — I needed to calculate compound interest down to the
+        second.
+    </p>
+    <p>
+        So I got to work ("Ah shit, here we go again"). I already knew how
+        to make games in Unity, and figured the fastest way was to build the
+        app right on the game engine — overkill as that was.
+    </p>
+    <p>
+        But building charts in Unity was its own kind of torture: back then
+        all it had was Unity UI, with none of the convenience CSS gives you,
+        and the load of running the compound-interest formula — even for a
+        single month, re-adding interest every second — would freeze any
+        phone!
+    </p>
+    <p>
+        So the app ended up with two stages in its life: a Unity release,
+        and then — a few months later, once it was clear this couldn't go
+        on — a rebuild in Flutter.
+    </p>
 
     <!-- Reward block. The note is what a visitor sees until quest.js sets
          data-quest-done on <html>; the body below it stays hidden until all
-         eight project pages have been opened.
-         Draft copy — replace with your own production notes. -->
+         eight project pages have been opened. -->
     <section class="bonus">
         <h2>Bonus
             <b class="bonus-locked">Locked</b>
             <b class="bonus-open">Unlocked</b>
         </h2>
-        <p class="bonus-note">Bonus content — the reward for finishing the game on the home page.</p>
+        <p class="bonus-note">Play the game on the home page to unlock it</p>
         <div class="bonus-body">
-            <p>One conversion, done properly: APR to APY and back, plus a side-by-side of what different compounding periods actually do to the same rate.</p>
+            <p>I wanted to rebuild the app in a more suitable framework — Flutter: it has real charts and none of the game engine's dead weight. But I had no money to hire anyone, and learning it all myself would take too long.</p>
+            <p>So I started looking for a developer on Telegram channels, offering to build the app for free — purely for the experience. Aimed at someone learning the framework who wanted to build something real (the same path I'd taken myself with 2D Battle Simulator).</p>
+            <p>My not-exactly-a-great-deal got more clown reactions than I'd ever gotten before... But that same day, I found a great developer!</p>
+            <p>We built the app, and it seems to calculate things correctly! (not 100% sure) ;)</p>
         </div>
     </section>
 

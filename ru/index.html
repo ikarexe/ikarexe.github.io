@@ -36,7 +36,7 @@
             то, как игра ощущается в руках. Ночью — студия из одного человека,
             которая куёт мобильные игры и приложения, скачанные сотнями тысяч
             игроков. Работает на двух древних силах: <strong>квасе</strong> и
-            <strong>деньгах</strong>.
+            <strong>деньгах</strong>
         </p>
         <div class="kv micro">
             <div><span>Проектов</span><b>8</b></div>
@@ -220,6 +220,59 @@
         </div>
     </form>
 
+    <h2 id="support">Купить мне квас <b>Крипта — чтобы весь квас достался именно мне</b></h2>
+
+    <p class="support-lead">
+        Всё здесь бесплатно и без рекламы, и взамен я ничего не обещаю: ни
+        закрытых постов, ни бонусов. На каждый адрес можно отправить любой
+        токен его сети — шлите тот, который посчитаете нужным. Клик по адресу
+        или по слову «копировать» кладёт адрес в буфер обмена.
+    </p>
+
+    <!-- Копировать можно двумя способами: по адресу и по слову в последней
+         колонке. Оба — настоящие кнопки, так что берут фокус и отвечают на
+         Enter; адрес у строки один, и живёт он в data-copy на первой из них.
+
+         Слово в последней колонке пишется из CSS по атрибуту data-copied —
+         так же, как колонка состояния в таблице работ выше. Оба языка живут
+         в стилях, в этой разметке текста для неё нет, поэтому кнопке нужен
+         aria-label: без него у неё не было бы имени. -->
+    <table>
+        <thead>
+            <tr><th><span class="visually-hidden">Номер</span></th><th>Адрес</th><th>Сеть</th><th><span class="visually-hidden">Копирование</span></th></tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td class="no">1</td>
+                <td class="what">
+                    <button class="support-addr" type="button" data-copy="UQClJkW3TdJEnhFam4Wnpe6h_1ewD8wvvWm4hJtwynkjoWPz">UQClJkW3TdJEnhFam4Wnpe6h_1ewD8wvvWm4hJtwynkjoWPz</button>
+                </td>
+                <td class="where"><span class="micro">TON</span></td>
+                <td class="copy"><button class="support-copy" type="button" aria-label="Скопировать адрес"></button></td>
+            </tr>
+
+            <tr>
+                <td class="no">2</td>
+                <td class="what">
+                    <button class="support-addr" type="button" data-copy="0x875E0Faed58DfD72BcbA894AC07bB904559b73cF">0x875E0Faed58DfD72BcbA894AC07bB904559b73cF</button>
+                </td>
+                <td class="where"><span class="micro">Ethereum</span></td>
+                <td class="copy"><button class="support-copy" type="button" aria-label="Скопировать адрес"></button></td>
+            </tr>
+
+            <tr>
+                <td class="no">3</td>
+                <td class="what">
+                    <button class="support-addr" type="button" data-copy="TXDijcWG9pGq8NxyNvvrGvJA5QC6amKNSn">TXDijcWG9pGq8NxyNvvrGvJA5QC6amKNSn</button>
+                </td>
+                <td class="where"><span class="micro">Tron</span></td>
+                <td class="copy"><button class="support-copy" type="button" aria-label="Скопировать адрес"></button></td>
+            </tr>
+
+        </tbody>
+    </table>
+
     <h2 id="contacts">Контакты <b>Если удобнее написать напрямую</b></h2>
 
     <div class="kv micro contacts">
@@ -229,6 +282,7 @@
     </div>
 
     <script src="../contact-form.js" defer></script>
+    <script src="../donate.js" defer></script>
 
     <footer>
         <span>Павел Манжос © 2026</span>

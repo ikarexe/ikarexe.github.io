@@ -116,6 +116,7 @@
         }
 
         wireShortcut();
+        wirePreview();
     }
 
     /* The back door: five quick taps on the name at the top of the home
@@ -146,6 +147,34 @@
                the stamp and the bonus blocks play their reveal once. */
             try { sessionStorage.setItem(FRESH, SLUGS[SLUGS.length - 1]); } catch (e) { /* ignore */ }
             location.reload();
+        });
+    }
+
+    /* A second, quieter back door: on a project page, five quick taps on
+       the page's own <h1> (the project title) reveals that page's bonus
+       block without actually scoring anything. Nothing is written to
+       storage, so the peek does not survive a reload — it just sets
+       data-quest-preview on <html> for the CSS to key off, alongside
+       data-quest-done. Safe to reuse the same element wireShortcut uses on
+       the home page: on a project page, tapping the title cannot grant a
+       real win, only this preview. */
+
+    function wirePreview() {
+        if (SLUGS.indexOf(page) === -1) return;
+        if (found.length === TOTAL) return;
+        var h1 = document.querySelector("h1");
+        if (!h1) return;
+
+        var taps = 0;
+        var last = 0;
+
+        h1.addEventListener("click", function () {
+            var now = Date.now();
+            taps = now - last < 1000 ? taps + 1 : 1;
+            last = now;
+            if (taps < 5) return;
+
+            root.setAttribute("data-quest-preview", "");
         });
     }
 

@@ -485,7 +485,7 @@ tr[data-found-new] {
         margin-top: 0.4rem;
     }
 
-    td.state, td.ext {
+    td.state, td.ext, td.copy {
         text-align: left !important;
         margin-top: 0.3rem;
     }
@@ -601,9 +601,12 @@ html[data-quest-fresh] .stamp {
     margin-bottom: 0;
 }
 
-/* Locked: dimmed down, with nothing inside to select or click. */
+/* Locked: dimmed down, with nothing inside to select or click. Also lifted
+   by data-quest-preview — the undocumented per-page peek in quest.js — which
+   opens only this block and leaves the rest of the done/signal-colour state
+   alone, since it is not a real win. */
 
-html:not([data-quest-done]) .bonus {
+html:not([data-quest-done]):not([data-quest-preview]) .bonus {
     opacity: 0.45;
     color: var(--dim);
     user-select: none;
@@ -611,11 +614,12 @@ html:not([data-quest-done]) .bonus {
     pointer-events: none;
 }
 
-html:not([data-quest-done]) .bonus h2 b {
+html:not([data-quest-done]):not([data-quest-preview]) .bonus h2 b {
     color: inherit;
 }
 
-/* Unlocked: the signal colour, used sparingly. */
+/* Unlocked: the signal colour, used sparingly. Preview mode keeps the same
+   shape but skips the signal colour — it is a peek, not a win. */
 
 html[data-quest-done] .bonus {
     --bonus-line: color-mix(in oklab, var(--sig) 30%, transparent);
@@ -626,8 +630,10 @@ html[data-quest-done] .bonus {
 /* Which half of the heading applies. */
 
 .bonus-open { display: none; }
-html[data-quest-done] .bonus-open { display: inline; }
-html[data-quest-done] .bonus-locked { display: none; }
+html[data-quest-done] .bonus-open,
+html[data-quest-preview] .bonus-open { display: inline; }
+html[data-quest-done] .bonus-locked,
+html[data-quest-preview] .bonus-locked { display: none; }
 
 /* The note explains the lock, the body is the reward itself, and exactly
    one of the two is shown. Both ship in the markup — the lock is a piece
@@ -638,11 +644,27 @@ html[data-quest-done] .bonus-locked { display: none; }
     color: var(--dim);
 }
 
-html[data-quest-done] .bonus-note { display: none; }
-html:not([data-quest-done]) .bonus-body { display: none; }
+html[data-quest-done] .bonus-note,
+html[data-quest-preview] .bonus-note { display: none; }
+html:not([data-quest-done]):not([data-quest-preview]) .bonus-body { display: none; }
 
-.bonus-body {
+.bonus-body > p {
     max-width: 62ch;
+}
+
+.bonus-media-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 1.1rem 0 0;
+}
+
+.bonus-media {
+    display: block;
+    height: auto;
+    margin: 0;
+    border: 1px solid var(--line);
 }
 
 html[data-quest-fresh] .bonus-body {
@@ -740,13 +762,8 @@ html[data-quest-fresh] .bonus-body {
 
 /* ── contact form ───────────────────────────────────────────────── */
 
-/* Form and contacts are stacked, not columned, so both are held to a
-   sane measure rather than stretched across the full grid. */
-
-.contact-form,
-.contacts {
-    max-width: 42rem;
-}
+/* Form and contacts run the full width of the page, like the tables above
+   them, rather than being held to a narrower measure of their own. */
 
 .contact-form {
     display: grid;
@@ -820,6 +837,99 @@ html[data-quest-fresh] .bonus-body {
 
 #contact-status.status-error {
     color: #d33;
+}
+
+/* ── support section ────────────────────────────────────────────── */
+
+.support-lead {
+    max-width: 60ch;
+    color: var(--dim);
+    margin: 0 0 1.4rem;
+}
+
+/* The address is a button so it takes focus and answers Enter, but it has
+   no business looking like one. Never uppercase it and never letterspace
+   it: these strings are case-sensitive and get read character by character
+   when someone checks what they pasted. */
+
+.support-addr {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    word-break: break-all;
+    cursor: pointer;
+}
+
+.support-addr:hover,
+.support-addr:focus-visible {
+    color: var(--sig);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Copy column, written by CSS off the attribute donate.js sets — the same
+   arrangement as the state column on the works table, so the wording lives
+   here in both languages and the markup stays free of it. */
+
+/* The word in the last column is the second way to copy, so it is a button
+   too — flat, the size of the state column it sits in line with. */
+
+td.copy {
+    width: 8rem;
+}
+
+.support-copy {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    padding: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.support-copy:hover,
+.support-copy:focus-visible {
+    color: var(--sig);
+}
+
+/* Its wording is drawn by CSS off the attribute donate.js sets, the same
+   arrangement as the state column above — so it is translated here too. */
+
+.support-copy::after {
+    content: "copy";
+}
+
+tr[data-copied] .support-copy {
+    color: var(--sig);
+}
+
+tr[data-copied] .support-copy::after {
+    content: "✓ copied";
+}
+
+tr[data-copy-failed] .support-copy::after {
+    content: "select by hand";
+}
+
+html[lang="ru"] .support-copy::after {
+    content: "копировать";
+}
+
+html[lang="ru"] tr[data-copied] .support-copy::after {
+    content: "✓ скопирован";
+}
+
+html[lang="ru"] tr[data-copy-failed] .support-copy::after {
+    content: "выделите вручную";
 }
 
 /* ── footer ─────────────────────────────────────────────────────── */
