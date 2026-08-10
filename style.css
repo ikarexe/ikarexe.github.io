@@ -527,13 +527,18 @@ tr[data-found-new] {
 
 .tally {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "n reset"
+        "n track";
+    column-gap: 1rem;
+    row-gap: 0.4rem;
     align-items: end;
-    gap: 1rem;
     margin-bottom: 1.2rem;
 }
 
 .tally .n {
+    grid-area: n;
     font-size: 3rem;
     font-weight: 700;
     letter-spacing: -0.05em;
@@ -557,6 +562,7 @@ tr[data-found-new] {
 }
 
 .track {
+    grid-area: track;
     height: 10px;
     border: 1px solid var(--line);
     position: relative;
@@ -579,6 +585,8 @@ tr[data-found-new] {
    gives — only noticeable to someone already hovering over it. */
 
 .reset {
+    grid-area: reset;
+    justify-self: end;
     background: none;
     border: 0;
     padding: 0;
