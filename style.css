@@ -6,6 +6,8 @@
    finished (see quest.js). Every page — home, project, policy —
    is built out of the same handful of blocks below. */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 :root {
     --bg: #ffffff;
     --ink: #000000;
@@ -13,8 +15,8 @@
     --line: #dcdcdc;
     --zebra: #fafafa;
     --sig: #000000;
-    --grotesk: "Helvetica Neue", Helvetica, Inter, "Segoe UI", Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, "Roboto Mono", monospace;
+    --grotesk: "Inter", "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Roboto Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
