@@ -150,6 +150,19 @@ body[data-h1] h1 {
     margin-top: 2.2rem;
 }
 
+/* Trophy: shows up next to the name only once the quest is done, and
+   stays forever after — the click-for-confetti toy in quest.js works off
+   the whole <h1>, so the emoji is just the visible sign that it is live. */
+
+.quest-trophy {
+    display: none;
+    margin-left: 0.3em;
+}
+
+html[data-quest-done] .quest-trophy {
+    display: inline;
+}
+
 /* The byline sits under the wordmark: the site signs itself "ikar", the
    line below says who that actually is. */
 
@@ -357,6 +370,25 @@ tr[data-found] td.no .mark {
     color: var(--sig);
 }
 
+/* Second, permanent reward: once the quest is done, every project mark
+   keeps a small idle loop forever — a quiet trophy shelf rather than a
+   one-off celebration. Staggered delays keep the row from breathing in
+   unison. Off entirely for anyone who asked for less motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+    html[data-quest-done] td.no .mark {
+        animation: icon-idle 3.6s ease-in-out infinite;
+    }
+
+    html[data-quest-done] tr:nth-child(2n) td.no .mark {
+        animation-delay: -1.2s;
+    }
+
+    html[data-quest-done] tr:nth-child(3n) td.no .mark {
+        animation-delay: -2.4s;
+    }
+}
+
 /* Present to a screen reader, absent to everyone else. */
 
 .visually-hidden {
@@ -513,6 +545,17 @@ tr[data-found-new] {
     color: var(--sig);
 }
 
+.tally .n small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: 0.35rem;
+}
+
 .track {
     height: 10px;
     border: 1px solid var(--line);
@@ -529,22 +572,22 @@ tr[data-found-new] {
     transition: width 0.5s cubic-bezier(0.3, 1, 0.4, 1);
 }
 
+/* Deliberately near-invisible: this is a maintenance control for the site
+   owner, not an affordance for players. No underline, no hover colour
+   change, sized and coloured to blend into the hairline it sits above
+   rather than read as a button. The pointer cursor is the one hint it
+   gives — only noticeable to someone already hovering over it. */
+
 .reset {
     background: none;
     border: 0;
     padding: 0;
     font: inherit;
     font-family: var(--mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--dim);
+    font-size: 0.52rem;
+    letter-spacing: 0.03em;
+    color: var(--line);
     cursor: pointer;
-    text-decoration: underline;
-}
-
-.reset:hover {
-    color: var(--sig);
 }
 
 .stamp {
@@ -758,6 +801,17 @@ html[data-quest-fresh] .bonus-body {
 .project-page-icon svg {
     width: 40px;
     height: 40px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html[data-quest-done] .project-page-icon svg {
+        animation: icon-idle 3.6s ease-in-out infinite;
+    }
+}
+
+@keyframes icon-idle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(-4deg); }
 }
 
 /* ── contact form ───────────────────────────────────────────────── */
