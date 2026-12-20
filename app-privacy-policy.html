@@ -36,7 +36,7 @@
     </header>
 
 
-    <p class="lastupdate">Last updated: 14 December 2026</p>
+    <p class="lastupdate">Last updated: 20 December 2026</p>
     <p>
         This Privacy Policy applies to the services provided by the developers <br>
         <b>"Pavel Manzhos", "Boring Games", "ikar"</b>. <br>
@@ -56,7 +56,7 @@
     Information Collection and Use
     </h2>
     <p>
-        For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained on your device and is not collected by us in any way, except for the online features described in <a href="#user-maps">Online Features: User Maps</a> below.
+        For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained on your device and is not collected by us in any way, except for the online features described in <a href="#user-maps">Online Features</a> below.
     </p>
     <p>
         The app does use third party services that may collect information used to identify you.
@@ -89,6 +89,12 @@
         </li>
         <li>
             Google Firebase: https://firebase.google.com/support/privacy
+        </li>
+        <li>
+            Cloudflare: https://www.cloudflare.com/privacypolicy/
+        </li>
+        <li>
+            Telegram: https://telegram.org/privacy
         </li>
     </ul>
     
@@ -124,14 +130,45 @@
         Your published map is stored until you delete it or until it is removed for breaking the
         <a href="battle-simulator-rules.html">User Maps Rules</a>. Other data is stored until you ask us to delete it.
     </p>
+    <h2 id="player-profile">
+    Online Features: Player Profile, Kubs and Cloud Save (2D Battle Simulator)
+    </h2>
+    <p>
+        When you are signed in, the game also creates a player profile. Our server (Cloudflare Workers) handles
+        requests from the game and stores the data in Google Firebase (Cloud Firestore, servers in the USA):
+    </p>
+    <ul>
+        <li>player profile: an 8-character player code, your public player name, platform (Android or iOS), account creation date, premium end date and your progress in the Classic and Hard campaigns (in percent). The player code, name, premium badge, creation date and progress are visible to other players;</li>
+        <li>kubs (in-game currency) and premium: balance and history of operations (purchases, transfers, gifts, refunds, manual corrections), including the names of the other players involved. Only you can see your balance and history;</li>
+        <li>your friends list (players you added by code or from their profile). Only you can see it;</li>
+        <li>comments on user maps (players with premium only): text, map and time. Comments are public. We also store reports about comments;</li>
+        <li>cloud save of your progress: completed levels, best times, unlocked secret units and app version, so that progress can be restored after reinstalling the game or on another device;</li>
+        <li>technical data that Cloudflare and Firebase process to provide the service, such as IP address.</li>
+    </ul>
+    <p>
+        Kubs and premium are not sold inside the app. They are bought outside it, through our Telegram bot, with
+        payment in Telegram Stars. For each payment we store the buyer&rsquo;s numeric Telegram id, the Telegram payment
+        id, the player code, the item, the amount and the date. Payments are processed by Telegram; we do not receive
+        card or other payment method data.
+    </p>
+    <p>
+        We use this data only to provide these features (profiles, kubs, friends, comments and cloud save) and to
+        prevent fraud, for example through the account trust level that limits kubs transfers.
+        We do not sell it and do not use it for advertising.
+        The data is stored until you ask us to delete it; payment records are kept as long as they are needed for
+        refunds and for records required by law.
+    </p>
     <h2 id="delete-data">
     Deleting Your Data
     </h2>
     <p>
         You can delete your published map at any time in the game: User maps &rarr; Published &rarr; Delete.
-        To delete all your online data (records, ratings, reports and your player identifier), email
-        polygongameapp@gmail.com with the subject &ldquo;Delete my data&rdquo; and include your player name and,
-        if you have one, your map code. We will delete the data within 30 days and confirm by email.
+        You can delete your comment on the map page in the catalog.
+        To delete all your online data (records, ratings, reports, player profile, kubs and premium, friends list,
+        comments, cloud save and your player identifier), email polygongameapp@gmail.com with the subject
+        &ldquo;Delete my data&rdquo; and include your player name and player code (and your map code, if you have one).
+        We will delete the data within 30 days and confirm by email. Deleted kubs and premium cannot be restored
+        and are not refunded.
     </p>
     <h2>
     Log Data
